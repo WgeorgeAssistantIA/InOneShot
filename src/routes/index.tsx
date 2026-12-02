@@ -814,23 +814,28 @@ function Reveal({
   children,
   delay = 0,
   className,
+  instant = false,
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  instant?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || instant) return;
     const obs = new IntersectionObserver(([entry]) => entry.isIntersecting && setVisible(true), {
       threshold: 0,
       rootMargin: "0px 0px -10% 0px",
     });
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
+  }, [instant]);
+  // Above-the-fold content is rendered visible straight from the server HTML
+  // (no opacity:0 waiting for hydration), which is what delayed LCP/Speed Index on mobile.
+  if (instant) return <div className={className}>{children}</div>;
   return (
     <div
       ref={ref}
@@ -849,7 +854,13 @@ function Reveal({
 function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <img src="/inoneshot_logo.png" alt="InOneShot" className="h-9 w-9 rounded-lg" />
+      <img
+        src="/inoneshot_logo_72.webp"
+        alt="InOneShot"
+        width={36}
+        height={36}
+        className="h-9 w-9 rounded-lg"
+      />
       <span className="text-lg font-semibold tracking-tight">InOneShot</span>
     </div>
   );
@@ -1117,18 +1128,19 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
         </div>
       </header>
 
+      <main>
       {/* HERO (split) */}
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-stretch gap-12 px-6 pt-16 pb-20 md:grid-cols-2 md:pt-24 md:pb-28">
           {/* Left — copy */}
           <div>
-            <Reveal>
+            <Reveal instant>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-deep">
                 <FileText className="h-3.5 w-3.5" />{" "}
                 {lang === "fr" ? "Publipostage PDF · Windows" : "PDF mail merge · Windows"}
               </span>
             </Reveal>
-            <Reveal delay={60}>
+            <Reveal instant delay={60}>
               <h1 className="mt-5 text-balance text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl lg:text-6xl">
                 {c.hero.titleLead && (
                   <span className="mb-3 block text-xl font-semibold leading-snug tracking-normal text-muted-foreground md:text-2xl">
@@ -1138,12 +1150,12 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                 {c.hero.title}
               </h1>
             </Reveal>
-            <Reveal delay={120}>
+            <Reveal instant delay={120}>
               <p className="mt-5 max-w-xl text-balance text-lg text-muted-foreground">
                 {c.hero.subtitle}
               </p>
             </Reveal>
-            <Reveal delay={180}>
+            <Reveal instant delay={180}>
               <div className="mt-8 grid grid-cols-2 gap-3">
                 <div className="group/win relative col-span-2 inline-flex">
                   <a
@@ -1185,6 +1197,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                     alt={
                       lang === "fr" ? "Disponible sur le Snap Store" : "Get it from the Snap Store"
                     }
+                    loading="lazy"
                     className="h-[52px] w-auto"
                   />
                 </a>
@@ -1205,6 +1218,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                     width={200}
                     height={60}
                     alt={lang === "fr" ? "Disponible sur Google Play" : "Get it on Google Play"}
+                    loading="lazy"
                     className="h-[52px] w-auto"
                   />
                 </a>
@@ -1228,7 +1242,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
               <p className="mt-3 text-xs text-muted-foreground">{c.hero.subText}</p>
               <DownloadCounter lang={lang} />
             </Reveal>
-            <Reveal delay={240}>
+            <Reveal instant delay={240}>
               <div className="mt-8 flex flex-wrap items-center gap-2.5">
                 {c.hero.badges.map((badge, i) => {
                   const Icon = [ShieldCheck, CreditCard, Zap][i] ?? ShieldCheck;
@@ -1243,7 +1257,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                 })}
               </div>
             </Reveal>
-            <Reveal delay={280}>
+            <Reveal instant delay={280}>
               <p className="mt-4 max-w-xl text-sm font-medium text-brand-deep">{c.hero.stat}</p>
             </Reveal>
           </div>
@@ -1251,7 +1265,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
           {/* Right — app window with merge demo */}
           {/* Natural height, centred against the copy: stretched to the column height the
               merge demo left a big empty white block in the middle */}
-          <Reveal delay={160} className="md:self-center">
+          <Reveal instant delay={160} className="md:self-center">
             <div className="relative">
               <div className="pointer-events-none absolute -top-3 right-4 z-20 hidden items-center gap-1.5 rounded-full border border-brand/30 bg-card px-3 py-1.5 text-xs font-medium text-brand-deep shadow-sm sm:inline-flex">
                 <QrCode className="h-3.5 w-3.5" /> {c.hero.floating.topLeft}
@@ -1328,7 +1342,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                 />
                 <track
                   src={lang === "fr" ? "/videos/subtitles_fr.vtt" : "/videos/subtitles_en.vtt"}
-                  kind="subtitles"
+                  kind="captions"
                   srcLang={lang}
                   label={c.androidVideo.trackLabel}
                 />
@@ -1361,6 +1375,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                   width={200}
                   height={60}
                   alt={c.androidVideo.playStoreAlt}
+                  loading="lazy"
                   className="h-[52px] w-auto"
                 />
               </a>
@@ -1835,6 +1850,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
       </section>
 
       {/* FOOTER */}
+      </main>
       <footer className="border-t border-border py-12">
         <div className="mx-auto flex max-w-6xl flex-col flex-wrap items-center justify-between gap-6 px-6 md:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-4">
