@@ -43,7 +43,7 @@ const STORE_INSTALLER =
 const WINDOWS_INSTALLER_URL =
   "https://github.com/WgeorgeAssistantIA/InOneShot/releases/latest/download/InOneShot-Setup-2.0.2.exe";
 const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android";
+  "https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android&referrer=utm_source%3Dinoneshot_site%26utm_medium%3Dweb%26utm_campaign%3Dinspecteur";
 const CHECKOUT_URL =
   "https://checkout.lafabriknumerique.fr/checkout/buy/d04203ba-2117-403a-9dfb-b903bfd04587?checkout[discount_code]=LANCEMENT";
 const YOUTUBE_URL = "https://www.youtube.com/@InOneShot-PDFMailMerge";

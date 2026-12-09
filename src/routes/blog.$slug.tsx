@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Clock, ArrowLeft, Download } from "lucide-react";
 import { getPost, posts, type BlogPost as BlogPostType } from "@/lib/blog-posts";
 import { renderInline } from "@/lib/inline-links";
+import { track } from "@vercel/analytics";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -212,6 +213,25 @@ function BlogPost() {
           >
             <Download className="h-4 w-4" /> {fr ? "Découvrir InOneShot" : "Discover InOneShot"}
           </Link>
+          <div className="mt-4">
+            <a
+              href={`https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android&referrer=utm_source%3Dinoneshot_site%26utm_medium%3Dweb%26utm_campaign%3Dblog_${post.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("play_store_download")}
+              aria-label={fr ? "Télécharger InOneShot sur Google Play" : "Get InOneShot on Google Play"}
+              className="inline-flex items-center justify-center rounded-lg border border-border transition-opacity hover:opacity-90"
+            >
+              <img
+                src={`https://play.google.com/intl/en_us/badges/static/images/badges/${fr ? "fr" : "en"}_badge_web_generic.png`}
+                width={200}
+                height={60}
+                alt={fr ? "Disponible sur Google Play" : "Get it on Google Play"}
+                loading="lazy"
+                className="h-[52px] w-auto"
+              />
+            </a>
+          </div>
         </div>
 
         {posts.length > 1 && (

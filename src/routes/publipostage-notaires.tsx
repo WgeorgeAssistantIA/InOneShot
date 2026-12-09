@@ -98,7 +98,7 @@ const STORE_URL = "https://apps.microsoft.com/detail/9PPBQSM1MFZ2";
 // warning (our .exe is unsigned). The .exe stays available as a secondary button.
 const STORE_INSTALLER = "https://get.microsoft.com/installer/download/9PPBQSM1MFZ2?referrer=appbadge";
 const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android";
+  "https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android&referrer=utm_source%3Dinoneshot_site%26utm_medium%3Dweb%26utm_campaign%3Dpublipostage-notaires";
 const WINDOWS_INSTALLER_URL =
   "https://github.com/WgeorgeAssistantIA/InOneShot/releases/latest/download/InOneShot-Setup-2.0.2.exe";
 const LINUX_URL =

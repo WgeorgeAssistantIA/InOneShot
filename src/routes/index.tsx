@@ -106,7 +106,7 @@ const STORE_URL = "https://apps.microsoft.com/detail/9PPBQSM1MFZ2";
 // warning (our .exe is unsigned). The .exe stays available as a secondary button.
 const STORE_INSTALLER = "https://get.microsoft.com/installer/download/9PPBQSM1MFZ2?referrer=appbadge";
 const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android";
+  "https://play.google.com/store/apps/details?id=com.lafabriknumerique.inoneshot_android&referrer=utm_source%3Dinoneshot_site%26utm_medium%3Dweb%26utm_campaign%3Dhome";
 const WINDOWS_INSTALLER_URL =
   "https://github.com/WgeorgeAssistantIA/InOneShot/releases/latest/download/InOneShot-Setup-2.0.2.exe";
 const LINUX_URL =
@@ -994,6 +994,10 @@ function MergeDemo({ lang }: { lang: Lang }) {
 
 export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
   const [lang, setLangState] = useState<Lang>(forcedLang ?? "fr");
+  const [isAndroid, setIsAndroid] = useState(false);
+  useEffect(() => {
+    setIsAndroid(/Android/i.test(navigator.userAgent));
+  }, []);
   const [email, setEmail] = useState("");
   const [subscribeStatus, setSubscribeStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle",
@@ -1157,7 +1161,9 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
             </Reveal>
             <Reveal instant delay={180}>
               <div className="mt-8 grid grid-cols-2 gap-3">
-                <div className="group/win relative col-span-2 inline-flex">
+                <div
+                  className={`group/win relative col-span-2 inline-flex`}
+                >
                   <a
                     href={STORE_INSTALLER}
                     onClick={trackStoreDownload}
@@ -1211,7 +1217,7 @@ export function Index({ forcedLang }: { forcedLang?: Lang } = {}) {
                       ? "Télécharger InOneShot sur Google Play"
                       : "Get InOneShot on Google Play"
                   }
-                  className="inline-flex items-center justify-center rounded-lg border border-border transition-opacity hover:opacity-90"
+                  className={`inline-flex items-center justify-center rounded-lg border border-border transition-opacity hover:opacity-90 ${isAndroid ? "order-first col-span-2" : ""}`}
                 >
                   <img
                     src={`https://play.google.com/intl/en_us/badges/static/images/badges/${lang === "fr" ? "fr" : "en"}_badge_web_generic.png`}
